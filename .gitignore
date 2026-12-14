@@ -1,0 +1,3 @@
+tegra_*.log
+analise_backup*.py
+__pycache__/

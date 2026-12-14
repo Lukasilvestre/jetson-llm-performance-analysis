@@ -1,18 +1,34 @@
+# Prompt utilizado nos testes
 prompt: "como fazer swap na jetson orin"
 
+# Parâmetros de inferência
+num_ctx: 2048
+temperature: 0
+seed: 42
+num_predict: 128
+
+# Repetições experimentais
+repetitions: 200
+warmup_runs: 1
+
+# Modelos avaliados
 models_to_test:
+  - "granite3.1-moe:1b-instruct-q4_K_M"
+  - "gemma3:1b"
+  - "llama3.2:1b"
 
-  - deepseek-r1:1.5b
-  - gemma3:4b
-  - gemma3:1b
-  - llama3.2:1b
-  - llama3.2:3b
+# Configuração global do Ollama: todos os modelos na CPU
+ollama_options:
+  num_gpu: 0
 
+# Configurações de SWAP
 swap_configurations:
   - "enabled"
 
-
+# Modos de energia da Jetson
 power_modes:
   - "0"
 
+# Arquivos de resultados
 output_csv_file: "results/benchmark.csv"
+summary_csv_file: "results/benchmark_summary.csv"
